@@ -1,0 +1,30 @@
+{
+  "name": "regtrade360",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RegTrade 360 - Dealer and Importer Management System (MARN stack: MariaDB, Apollo GraphQL, React, Node.js)",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,cyan \"node --watch server/index.js\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build",
+    "start": "node server/index.js",
+    "db:setup": "node server/db/setup.js",
+    "db:seed": "node server/db/seed.js",
+    "db:reset": "node server/db/setup.js --reset"
+  },
+  "dependencies": {
+    "@apollo/server": "^4.12.2",
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "graphql": "^16.11.0",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.0",
+    "mysql2": "^3.14.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
